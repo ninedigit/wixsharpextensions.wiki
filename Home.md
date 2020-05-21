@@ -1,3 +1,3 @@
 # Examples
 
-- [Installing ASP.NET Core service application](asp-net-core-example)
+- [Setup for ASP.NET Core application](../Setup-for-ASP.NET-Core-application)
