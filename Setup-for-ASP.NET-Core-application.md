@@ -249,7 +249,8 @@ namespace WixsharpExtensionsExample
                     installCondition: win8or8dot1x86Condition)
                 .AddOnlineDependency<ExePackage>("dotnet-hosting-3.1.3-win.exe",
                     BootstrapperDependenciesDirectoryPath, BootstrapperDependenciesDownloadUrlParentPath,
-                    installCondition: !(dotNetCoreHostingDetectedCondition & dotNetCoreHostingMinVersionInstalledCondition))
+                    installCondition: !(dotNetCoreHostingDetectedCondition & dotNetCoreHostingMinVersionInstalledCondition),
+                    exeExitCodeMap: new ExitCodeMapBuilder().Add(ResultWin32.ERROR_PRODUCT_VERSION, BehaviorValues.success).Build()) // Ignore the "Newer version installed" error
                 .AddRollbackBoundary()
                 .AddLocalDependency<MsiPackage>(msiFilePath, isRequired: true, msiVisibleInAddRemoveProgramsMenu: true, msiDisplayInternalUI: true);
             
