@@ -9,7 +9,9 @@ This is an example of creating installer for ASP.NET Core application with:
 
 ----
 
-Create new .NET Framework console applicaton and install [NineDigit.WixSharpExtensions](https://www.nuget.org/packages/NineDigit.WixSharpExtensions/) NuGet package.
+Create new .NET Framework console applicaton and install following nuget packages:
+- [NineDigit.WixSharpExtensions](https://www.nuget.org/packages/NineDigit.WixSharpExtensions/).
+- [WixSharp](https://www.nuget.org/packages/WixSharp/)
 
 The code example below expects `Assets` folder in project directory with following structure:
 
