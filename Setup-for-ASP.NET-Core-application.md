@@ -26,6 +26,7 @@ The code example below expects `Assets` folder in project directory with followi
 │   │   │   bootstrapper-logo-64x64.png
 │   │   │
 │   │   ├───Dependencies
+│   │   │       NDP452-KB2901907-x86-x64-AllOS-ENU
 │   │   │       dotnet-hosting-3.1.3-win.exe
 │   │   │       Windows6.1-KB2533623-x64.msu
 │   │   │       Windows6.1-KB2533623-x86.msu
@@ -51,6 +52,7 @@ Dependencies used in this example can be downloaded here:
 | File name | Original source |
 |-----------|-----------------|
 dotnet-hosting-3.1.3-win.exe	| https://download.visualstudio.microsoft.com/download/pr/ff658e5a-c017-4a63-9ffe-e53865963848/15875eef1f0b8e25974846e4a4518135/dotnet-hosting-3.1.3-win.exe
+NDP452-KB2901907-x86-x64-AllOS-ENU.exe 	| https://download.microsoft.com/download/E/2/1/E21644B5-2DF2-47C2-91BD-63C560427900/NDP452-KB2901907-x86-x64-AllOS-ENU.exe
 Windows6.1-KB2533623-x64.msu	| https://download.microsoft.com/download/F/1/0/F106E158-89A1-41E3-A9B5-32FEB2A99A0B/Windows6.1-KB2533623-x64.msu
 Windows6.1-KB2533623-x86.msu	| https://download.microsoft.com/download/2/D/7/2D78D0DD-2802-41F5-88D6-DC1D559F206D/Windows6.1-KB2533623-x86.msu
 Windows6.1-KB2999226-x64.msu	| https://download.microsoft.com/download/1/1/5/11565A9A-EA09-4F0A-A57E-520D5D138140/Windows6.1-KB2999226-x64.msu
@@ -196,12 +198,17 @@ namespace WixsharpExtensionsExample
             const string dotNetCoreHostingDetectedVariableName = "DOT_NET_CORE_AND_HOSTING_DETECTED";
             const string dotNetCoreHostingVersionVariableName = "DOT_NET_CORE_AND_HOSTING_VERSION";
             const string win10OrNewerDetectedVariableName = "WINDOWS10_OR_NEWER_DETECTED";
+            const string dotNetFrameworkReleaseVersionVariableName = "DOT_NET_FRAMEWORK_RELEASE_VERSION";
 
             var dotNetCoreHostingDetectedCondition = new WixExpression(dotNetCoreHostingDetectedVariableName);
             var dotNetCoreHostingMinVersionInstalledCondition = WixExpression.Create(
                 new WixExpression(dotNetCoreHostingVersionVariableName),
                 WixComparativeExpressionOperator.Gte,
                 new WixExpression($"\"{netCoreTargetVersion.ToString(2)}\""));
+            var dotNetFramework45OrNewerInstalledCondition = WixExpression.Create(
+                new WixExpression(dotNetFrameworkReleaseVersionVariableName),
+                WixComparativeExpressionOperator.Gte,
+                new WixExpression(DotNeFrameworkReleaseMinimumVersion.DotNetFramework45.ToString()));
             var win10OrNewerCondition = new WixExpression(win10OrNewerDetectedVariableName);
             var win8or8dot1Condition = !win10OrNewerCondition & (WixExpression.OsVersion(WixComparativeExpressionOperator.Eq, VersionNT.Windows8OrServer2012) | WixExpression.OsVersion(WixComparativeExpressionOperator.Eq, VersionNT.Windows8dot1OrWindows10OrServer2012R2OrServer2016OrServer2019));
             var win8or8dot1x64Condition = WixExpression.Is64BitOS() & win8or8dot1Condition;
@@ -231,6 +238,9 @@ namespace WixsharpExtensionsExample
                 .AddRegistrySeachWindows10OrNewerDetected(win10OrNewerDetectedVariableName)
 
                 // define dependencies
+                .AddOnlineDependency<ExePackage>("NDP452-KB2901907-x86-x64-AllOS-ENU.exe", // install .NET Framework 4.5 if missin on computer
+                    BootstrapperDependenciesDirectoryPath, BootstrapperDependenciesDownloadUrlParentPath,
+                    installCondition: !dotNetFramework45OrNewerInstalledCondition)
                 .AddOnlineDependency<MsuPackage>("Windows6.1-KB2533623-x64.msu",
                     BootstrapperDependenciesDirectoryPath, BootstrapperDependenciesDownloadUrlParentPath,
                     installCondition: win7x64Condition)
