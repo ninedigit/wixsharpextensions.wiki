@@ -236,6 +236,7 @@ namespace WixsharpExtensionsExample
                 .AddRegistrySearchAspNetCoreExists(dotNetCoreHostingDetectedVariableName)
                 .AddRegistrySearchAspNetCoreVersion(dotNetCoreHostingVersionVariableName)
                 .AddRegistrySeachWindows10OrNewerDetected(win10OrNewerDetectedVariableName)
+                .AddRegistrySearchForDotNetFrameworkReleaseVersion(dotNetFrameworkReleaseVersionVariableName)
 
                 // define dependencies
                 .AddOnlineDependency<ExePackage>("NDP452-KB2901907-x86-x64-AllOS-ENU.exe", // install .NET Framework 4.5 if missin on computer
